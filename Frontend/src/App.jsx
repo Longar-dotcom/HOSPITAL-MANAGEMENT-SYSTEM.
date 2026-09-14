@@ -13,16 +13,21 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Default route redirects to Login */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        {/* Add the missing route */}
+        <Route path="/otp-verification" element={<OtpVerificationPage />} />
 
-        {/* Auth Routes */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-
-        {/* Protected/Test Page Route */}
-        <Route path="/dashboard" element={<TestDashboard />} />
+        {/* Optional: Add a catch-all route to handle 404s */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      {/* Default route redirects to Login */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+
+      {/* Auth Routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* Protected/Test Page Route */}
+      <Route path="/dashboard" element={<TestDashboard />} />
     </Router>
   );
 }
